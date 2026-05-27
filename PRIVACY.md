@@ -1,6 +1,6 @@
 # Privacy Policy — CSE Hero
 
-**Effective date:** 2026-05-26
+**Effective date:** 2026-05-27
 **Owner:** North Coast Studio
 **Contact:** ynnossence@gmail.com
 
@@ -10,9 +10,10 @@ CSE Hero ("the app") is a study app for the Philippine Civil Service Examination
 
 - The app stores all gameplay data **on your device only**.
 - We do not require an account.
-- We do not collect names, emails, phone numbers, contacts, photos, or location.
-- The only network calls are: (a) optional question-pack updates from a public GitHub URL and (b) optional crash reports if you opt in.
-- We do not sell or share data.
+- We do not collect names, emails, phone numbers, contacts, photos, or precise location.
+- The app shows banner ads on browse screens (Home, Quest Map, Profile, Shop, Inventory, Mock Exam) via Google AdMob. Quizzes and Results are ad-free. AdMob collects a Google-assigned Advertising ID and coarse device info to serve ads; you can reset or limit it from your device's Ad settings.
+- Other network calls: (a) optional question-pack updates from a public GitHub URL and (b) optional crash reports if a Sentry DSN is configured at build time.
+- We do not sell your data and we never tie ads to any account, because we do not have accounts.
 
 ## What stays on your device
 
@@ -27,12 +28,20 @@ You can wipe this at any time by uninstalling the app or by tapping **Reset prog
 
 ## Data we send over the network
 
-CSE Hero is designed to be playable fully offline after the first launch. The only outbound network calls are:
+CSE Hero is designed to be playable fully offline after the first launch. The outbound network calls are:
 
-1. **Question pack sync (optional).** On boot the app may fetch `manifest.json` and `pack-v1.json` from a public GitHub Raw URL (`extra.packBaseUrl` in `app.json`). The request contains no user data, only the app version. If the URL still contains the `OWNER/REPO` placeholder, the sync is skipped entirely.
-2. **Crash reports (opt-in).** If a Sentry DSN is configured at build time (`EXPO_PUBLIC_SENTRY_DSN`), uncaught render errors and JS exceptions are sent to Sentry along with the stack trace, the device OS version, and a randomly generated install ID. Reports never include your name, your answers, or your inventory state.
+1. **Banner advertising via Google AdMob.** Banner ads load on six browse screens: Home, Quest Map, Profile, Shop, Inventory, and the Mock Exam intro. Quizzes and the Results screen never load ads. AdMob collects:
+   - your device's **Advertising ID** (a Google-assigned, user-resettable identifier — not your name or any account)
+   - **coarse device information** (model, OS version, language, IP-derived approximate region)
+   - **ad interaction events** (impression, click) tied to the Advertising ID only
 
-If you have not opted in to crash reporting and the dev hasn't bound a Sentry DSN, the app makes zero analytics calls.
+   AdMob uses this to serve and measure ads. You can reset the Advertising ID, opt out of personalized ads, or limit ad tracking entirely from your device's system Ad settings (Android: Settings → Privacy → Ads; iOS: Settings → Privacy → Tracking). Resetting limits how Google can profile but does not stop banner ads from loading. The full AdMob policy is at https://policies.google.com/technologies/ads.
+
+2. **Question pack sync (optional).** On boot the app may fetch `manifest.json` and `pack-v1.json` from a public GitHub Raw URL (`extra.packBaseUrl` in `app.json`). The request contains no user data, only the app version. If the URL still contains the `OWNER/REPO` placeholder, the sync is skipped entirely.
+
+3. **Crash reports (opt-in).** If a Sentry DSN is configured at build time (`EXPO_PUBLIC_SENTRY_DSN`), uncaught render errors and JS exceptions are sent to Sentry along with the stack trace, the device OS version, and a randomly generated install ID. Reports never include your name, your answers, or your inventory state.
+
+If you have not opted in to crash reporting and the dev hasn't bound a Sentry DSN, the only outbound traffic is AdMob impressions and the optional question-pack check.
 
 ## Data we do NOT collect
 
@@ -49,6 +58,7 @@ CSE Hero is rated for users 13+. We do not knowingly collect data from children 
 
 ## Third parties
 
+- **Google AdMob** — serves the banner ads on browse screens and collects the data described above. Their policy: https://policies.google.com/privacy
 - **GitHub** — serves the optional question-pack files. Their privacy policy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 - **Sentry (only if enabled)** — receives crash reports. Their policy: https://sentry.io/privacy/
 - **Expo** — runtime infrastructure (Expo Go during development, OTA Update channel in production). Their policy: https://expo.dev/privacy
