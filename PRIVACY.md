@@ -67,4 +67,4 @@ We may update this policy. The "Effective date" at the top will reflect the late
 
 ## Contact
 
-Questions? Email ynnossence@gmail.com or open an issue at _[your GitHub repo URL]_.
+Questions? Email ynnossence@gmail.com or open an issue at https://github.com/baguiosfinest/cse-hero-privacy.
